@@ -1,0 +1,19 @@
+# Rattle build definition for SparkRT.
+#
+# SparkRT lives in Rattle's Rust dialect: every source file is a plain `.rs`
+# file, so the crate root is `src/main.rs`. The `rattle` feature switches the
+# thread-join glue in `src/engine/compat.rs` to Rattle's `JoinHandle::join`
+# signature (which returns `T` instead of `Result<T, _>`).
+#
+# Build inside a Bazel module that provides `@rattle` (see the official
+# `rattle/tests/outside/MODULE.bazel` example), e.g.:
+#   bazel build --output_groups=code //:spark_rt
+# or let the Rattle compiler build the crate directly.
+
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "spark_rt",
+    deps = ["@rattle//library/std"],
+    crate_features = ["rattle"],
+)

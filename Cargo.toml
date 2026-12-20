@@ -1,0 +1,16 @@
+[package]
+name = "spark-rt"
+version = "0.1.0"
+edition = "2021"
+description = "Spark Core (RDD) subset written in Rattle's Rust dialect"
+license = "Apache-2.0"
+publish = false
+
+[features]
+# Enabled by BUILD.bazel when compiling with the Rattle compiler, which uses
+# slightly different std APIs for threads (see src/engine/compat.rs).
+rattle = []
+
+[[bin]]
+name = "spark-rt"
+path = "src/main.rs"
